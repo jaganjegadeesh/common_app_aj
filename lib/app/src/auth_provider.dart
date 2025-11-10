@@ -14,27 +14,22 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> checkLoginStatus() async {
     var isLogin = await Spdb.checkLogin();
-     var company = await firebase
-          .collection(Collections.company.name)
-          .get();
-      var admin = await EmployeeService.getAllEmployees();
 
+    var admin = await CompanyService.GetPrimaryAdmin();
+  
     // var vs = await Versions.checkVersion();
 
     // if (vs["status"]) {
-    if(company.docs.isNotEmpty) {
-      if(admin.isNotEmpty) {
-        if (isLogin) {
-          _homeWidget = const MainScreen();
-        } else {
-          _homeWidget = const Login();
-        }
+    if(admin) {
+      if (isLogin) {
+        _homeWidget = const MainScreen();
       } else {
-        _homeWidget = const Register(); 
+        _homeWidget = const Login();
       }
     } else {
-        _homeWidget = const CompanyRegister();
+      _homeWidget = const CompanyRegister(); 
     }
+   
     // } else {
     //   _homeWidget = Update(uD: vs["vd"]);
     // }

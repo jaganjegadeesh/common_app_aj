@@ -50,7 +50,6 @@ class _RegisterState extends State<Register> {
 
   Future<void> _init() async {
     try {
-
       setState(() {});
     } catch (e) {
       FlushBar.show(context, e.toString(), isSuccess: false);
@@ -521,12 +520,12 @@ class _RegisterState extends State<Register> {
 
       await AdminService.createAdmin(
         admin: adminModel,
-        // adminUid: 'admin', // if nested
       );
 
       Navigator.pop(context);
       Navigator.pop(context, true);
       FlushBar.show(context, 'Admin created successfully', isSuccess: true);
+      Navigate.route(context, const Login());
     } catch (e) {
       Navigator.pop(context);
       FlushBar.show(context, e.toString(), isSuccess: false);

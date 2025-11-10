@@ -29,6 +29,10 @@ void main() async {
     androidProvider: AndroidProvider.playIntegrity, // use SafetyNet if PlayIntegrity unavailable
     appleProvider: AppleProvider.deviceCheck,
   );
+//   await FirebaseAppCheck.instance.activate(
+//   androidProvider: AndroidProvider.debug,
+//   appleProvider: AppleProvider.deviceCheck,
+// );
 
   // ✅ Platform-specific setup
   if (!kIsWeb) {
@@ -40,6 +44,10 @@ void main() async {
       await windowManager.ensureInitialized();
     }
   }
+  final app = Firebase.app();
+  debugPrint('✅ Firebase initialized: ${app.name}');
+  debugPrint('Firebase App ID: ${app.options.appId}');
+  debugPrint('Firebase Project ID: ${app.options.projectId}');
 
   // ✅ Run your app
   runApp(const App());

@@ -34,7 +34,8 @@ class AdminService {
       await AuthService.signUpWithEmailAndPassword(
           admin.email, admin.password);
       var cid = await Spdb.getCid();
-      var adminDoc = await firebase.company
+      
+      var adminDoc = await firebase.users
           .doc(cid)
           .collection(Collections.admin.name)
           .add(admin.toMap());
